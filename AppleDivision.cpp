@@ -4,10 +4,11 @@ using namespace std;
 #define inf LLONG_MAX
 int lista[20];
 long long ans = inf;
-
+#define fastio ios::sync_with_stdio(false); cin.tie(nullptr)
 
 int main()
 {
+    fastio;
     int n;
     cin >> n;
     // recebe as macas 
