@@ -1,17 +1,25 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-void hanoi(int n, int a, int b, int c){
-    if(n == 0) return;
-    hanoi(n-1, a, c, b);
-    cout << a << " " << c << "\n";
-    hanoi(n-1, b, a, c);
+int n;
+// numero de discos, de onde vem, poste aux, pra onde vao os discos  
+void hannoi(int n, char origem, char aux, char destino){
+    if(n == 1){
+        cout << origem << " " << destino << endl;
+        return;
+    } 
+    // a parada eh o seguinte: leva as n-1 primeiros discos pro poste auxiliar 
+    hannoi(n - 1, origem, destino, aux);
+    // ai leva o disco que sobrou (o maior) pro pilar final
+    cout << origem << " " << destino << endl;
+    // depois leva os n-1 discos pro pilar final
+    hannoi(n - 1, aux, origem, destino);
 }
 
 int main(){
-    int n;
     cin >> n;
-    
-    cout << (1 << n) -1 << "\n";
-    hanoi(n, 1, 2, 3);
+
+    cout << (1 << n) -1 << endl;
+    hannoi(n, '1', '2', '3');
+    return 0;
 }
