@@ -59,8 +59,4 @@ int main(){
 
     if((int)ans.size() == n) cout << ans << endl;
     else cout << "-1" << endl;
-
-    
-    // se a gente ja ta passando a mesma letra em sequencia dentro do for por que a gente chca no return tambem?
-
 }
